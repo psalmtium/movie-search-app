@@ -1,0 +1,16 @@
+<div class="search-container">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="onSearch()"
+      placeholder="Search for movies..."
+      class="search-input"
+    />
+    @if (searchQuery) {
+      <button class="clear-btn" (click)="clearSearch()">✕</button>
+    }
+    <button class="search-btn" (click)="onSearch()">Search</button>
+  </div>
+</div>

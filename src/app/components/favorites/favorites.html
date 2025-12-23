@@ -1,0 +1,23 @@
+<div class="favorites">
+  <div class="container">
+    <div class="header">
+      <h1 class="title">❤️ My Favorites</h1>
+      <p class="subtitle">Your saved movies collection</p>
+    </div>
+
+    @if (favorites.length > 0) {
+      <div class="movies-grid">
+        @for (movie of favorites; track movie.id) {
+          <app-movie-card [movie]="movie"></app-movie-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-icon">🎬</div>
+        <h2>No favorites yet</h2>
+        <p>Start adding movies to your favorites by clicking the heart icon on any movie card.</p>
+        <a routerLink="/" class="browse-btn">Browse Movies</a>
+      </div>
+    }
+  </div>
+</div>

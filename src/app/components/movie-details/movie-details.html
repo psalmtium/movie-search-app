@@ -1,0 +1,84 @@
+<div class="movie-details">
+  @if (isLoading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading movie details...</p>
+    </div>
+  } @else if (movie) {
+    <div class="backdrop" [style.backgroundImage]="'url(' + getBackdropUrl() + ')'">
+      <div class="backdrop-overlay"></div>
+    </div>
+
+    <div class="container content">
+      <a routerLink="/" class="back-btn">← Back to Home</a>
+
+      <div class="movie-info">
+        <div class="poster">
+          <img [src]="getPosterUrl()" [alt]="movie.title" />
+        </div>
+
+        <div class="details">
+          <h1 class="title">{{ movie.title }}</h1>
+
+          @if (movie.tagline) {
+            <p class="tagline">"{{ movie.tagline }}"</p>
+          }
+
+          <div class="meta">
+            <span class="rating">
+              <span class="star">⭐</span>
+              {{ movie.vote_average | number:'1.1-1' }}
+            </span>
+            <span class="separator">•</span>
+            <span>{{ movie.release_date | slice:0:4 }}</span>
+            @if (movie.runtime) {
+              <span class="separator">•</span>
+              <span>{{ formatRuntime(movie.runtime) }}</span>
+            }
+          </div>
+
+          <div class="genres">
+            @for (genre of movie.genres; track genre.id) {
+              <span class="genre-tag">{{ genre.name }}</span>
+            }
+          </div>
+
+          <div class="actions">
+            <button class="favorite-btn" (click)="toggleFavorite()" [class.active]="isFavorite()">
+              {{ isFavorite() ? '❤️ Remove from Favorites' : '🤍 Add to Favorites' }}
+            </button>
+          </div>
+
+          <div class="overview">
+            <h3>Overview</h3>
+            <p>{{ movie.overview }}</p>
+          </div>
+
+          <div class="stats">
+            @if (movie.budget) {
+              <div class="stat">
+                <span class="stat-label">Budget</span>
+                <span class="stat-value">{{ formatMoney(movie.budget) }}</span>
+              </div>
+            }
+            @if (movie.revenue) {
+              <div class="stat">
+                <span class="stat-label">Revenue</span>
+                <span class="stat-value">{{ formatMoney(movie.revenue) }}</span>
+              </div>
+            }
+            <div class="stat">
+              <span class="stat-label">Status</span>
+              <span class="stat-value">{{ movie.status }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="error">
+      <h2>Movie not found</h2>
+      <a routerLink="/" class="back-btn">← Back to Home</a>
+    </div>
+  }
+</div>

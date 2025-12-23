@@ -1,0 +1,43 @@
+<div class="pagination">
+  <button
+    class="page-btn prev"
+    (click)="prevPage()"
+    [disabled]="currentPage === 1"
+  >
+    ← Prev
+  </button>
+
+  <div class="page-numbers">
+    @if (pages[0] > 1) {
+      <button class="page-btn" (click)="goToPage(1)">1</button>
+      @if (pages[0] > 2) {
+        <span class="dots">...</span>
+      }
+    }
+
+    @for (page of pages; track page) {
+      <button
+        class="page-btn"
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)"
+      >
+        {{ page }}
+      </button>
+    }
+
+    @if (pages[pages.length - 1] < totalPages) {
+      @if (pages[pages.length - 1] < totalPages - 1) {
+        <span class="dots">...</span>
+      }
+      <button class="page-btn" (click)="goToPage(totalPages)">{{ totalPages }}</button>
+    }
+  </div>
+
+  <button
+    class="page-btn next"
+    (click)="nextPage()"
+    [disabled]="currentPage === totalPages"
+  >
+    Next →
+  </button>
+</div>

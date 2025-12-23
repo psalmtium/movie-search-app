@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <div class="container nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">MovieSearch</span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          Home
+        </a>
+      </li>
+      <li>
+        <a routerLink="/favorites" routerLinkActive="active">
+          ❤️ Favorites
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

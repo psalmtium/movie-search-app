@@ -1,0 +1,22 @@
+<a [routerLink]="['/movie', movie.id]" class="movie-card">
+  <div class="poster-container">
+    <img
+      [src]="getImageUrl(movie.poster_path)"
+      [alt]="movie.title"
+      class="poster"
+    />
+    <div class="overlay">
+      <button class="favorite-btn" (click)="toggleFavorite($event)" [class.active]="isFavorite()">
+        {{ isFavorite() ? '❤️' : '🤍' }}
+      </button>
+      <div class="rating">
+        <span class="star">⭐</span>
+        <span class="score">{{ movie.vote_average | number:'1.1-1' }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="movie-info">
+    <h3 class="title">{{ movie.title }}</h3>
+    <p class="year">{{ movie.release_date | slice:0:4 }}</p>
+  </div>
+</a>
